@@ -1,0 +1,107 @@
+name: Northline Expeditions — CI/CD with AI Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. BUILD & TEST — runs the jsdom-based automated regression suite
+  #    against the real source (index.html) on every push/PR.
+  # ------------------------------------------------------------------
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated test suite
+        run: node tests/test-runner.js
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: tests/results.json
+
+  # ------------------------------------------------------------------
+  # 2. AI QUALITY GATE — sends any failing cases to the Claude API for
+  #    root-cause analysis and a fix suggestion; comments on the PR.
+  #    Runs even if build-and-test fails, so regressions get triaged.
+  # ------------------------------------------------------------------
+  ai-quality-gate:
+    needs: build-and-test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Download test results
+        uses: actions/download-artifact@v4
+        with:
+          name: test-results
+          path: tests
+
+      - name: Run AI root-cause analysis
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/ai-analyze.js
+
+      - name: Post AI report as PR comment
+        if: github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          path: scripts/ai-report.md
+
+      - name: Upload AI report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-quality-report
+          path: scripts/ai-report.md
+
+  # ------------------------------------------------------------------
+  # 3. DEPLOY — only runs on main, only if tests passed, publishes the
+  #    static site to GitHub Pages (deployment automation / rollback
+  #    is implicit: a failed build-and-test blocks this job entirely).
+  # ------------------------------------------------------------------
+  deploy:
+    needs: [build-and-test, ai-quality-gate]
+    if: github.ref == 'refs/heads/main' && needs.build-and-test.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Upload site to Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

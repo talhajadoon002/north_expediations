@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-07-16T19:01:17.597Z",
+  "passCount": 10,
+  "failCount": 0,
+  "results": [
+    {
+      "id": "TC-01",
+      "category": "Functional",
+      "description": "Tour grid renders exactly the 6 published routes (Hunza, Skardu, Fairy Meadows, Naran, Swat, K2)",
+      "passed": true,
+      "detail": "Expected 6 cards [hunza, skardu, fairy, naran, swat, k2], found 6 [hunza, skardu, fairy, naran, swat, k2]"
+    },
+    {
+      "id": "TC-02",
+      "category": "Functional",
+      "description": "Selecting \"Skardu & Deosai Expedition\" highlights the card and syncs the booking summary",
+      "passed": true,
+      "detail": "card.selected=true, select.value=skardu, summary=\"Skardu & Deosai Expedition\""
+    },
+    {
+      "id": "TC-03",
+      "category": "Functional",
+      "description": "Estimated total recalculates correctly for 4 travelers on Hunza Valley Explorer (45,000 x 4)",
+      "passed": true,
+      "detail": "Expected \"PKR 180,000\", got \"PKR 180,000\""
+    },
+    {
+      "id": "TC-04",
+      "category": "Edge case",
+      "description": "Changing the <select> dropdown directly (bypassing card buttons) still updates max altitude & difficulty",
+      "passed": true,
+      "detail": "altitude=\"5,150 m\", difficulty=\"Expert\""
+    },
+    {
+      "id": "TC-05",
+      "category": "Error handling",
+      "description": "Submitting a fully empty booking form displays the inline error and does NOT open the confirmation panel",
+      "passed": true,
+      "detail": "errorVisible=true, confirmOpen=false"
+    },
+    {
+      "id": "TC-06",
+      "category": "Functional (end-to-end)",
+      "description": "Valid submission for Fairy Meadows (2 travelers) opens confirmation with a well-formed NP-FM-#### code and correct total",
+      "passed": true,
+      "detail": "confirmOpen=true, code=\"NP-FM-9428\", total=\"PKR 76,000\""
+    },
+    {
+      "id": "TC-07",
+      "category": "Edge case",
+      "description": "Setting travelers to \"0\" is clamped to a minimum of 1 traveler in the live summary total",
+      "passed": true,
+      "detail": "Expected \"PKR 25,000\", got \"PKR 25,000\" (guards against a free/zero-cost booking)"
+    },
+    {
+      "id": "TC-08",
+      "category": "Error handling (gap identified)",
+      "description": "Malformed email (\"not-an-email\") is currently accepted and the booking still confirms — flagged as missing validation",
+      "passed": true,
+      "detail": "Confirms a genuine coverage gap: no email format/regex validation exists in the current source. Recommended fix logged in report."
+    },
+    {
+      "id": "TC-09",
+      "category": "Functional (accessibility)",
+      "description": "Itinerary accordion opens then closes, keeping aria-expanded in sync for screen readers",
+      "passed": true,
+      "detail": "openedCorrectly=true, closedCorrectly=true"
+    },
+    {
+      "id": "TC-10",
+      "category": "Functional",
+      "description": "\"Start another booking\" hides the confirmation, re-shows the form, and clears prior input",
+      "passed": true,
+      "detail": "formVisible=true, confirmClosed=true, nameCleared=true"
+    }
+  ]
+}

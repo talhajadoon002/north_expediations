@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northline Expeditions — Tours Across Northern Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,300..900,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16232B;
+    --ink-soft:#283B44;
+    --glacier:#EEF4F3;
+    --paper:#E7E1CE;
+    --paper-dark:#D9D0B4;
+    --turquoise:#1B93A0;
+    --turquoise-dark:#136B75;
+    --amber:#E3A233;
+    --amber-dark:#B87C1B;
+    --rust:#A6472C;
+    --rust-dark:#7E3320;
+    --pine:#2F4A3C;
+    --stone:#5E6E6B;
+    --white:#FFFFFF;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--glacier);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display); margin:0; font-weight:600; letter-spacing:-0.01em;}
+  p{margin:0;}
+  button{font-family:var(--font-body); cursor:pointer;}
+  :focus-visible{outline:3px solid var(--amber); outline-offset:3px;}
+
+  .mono{font-family:var(--font-mono); letter-spacing:0.02em;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    color:var(--turquoise-dark);
+    font-weight:600;
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(238,244,243,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(22,35,43,0.1);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--font-display); font-weight:700; font-size:1.15rem;
+    letter-spacing:-0.01em;
+  }
+  .logo-mark{flex-shrink:0;}
+  .nav-links{display:flex; gap:28px; align-items:center; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none; font-size:0.92rem; font-weight:500; color:var(--ink-soft);
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--turquoise-dark);}
+  .nav-cta{
+    background:var(--ink); color:var(--glacier); padding:9px 18px; border-radius:3px;
+    font-size:0.85rem; font-weight:600; text-decoration:none;
+  }
+  .nav-cta:hover{background:var(--turquoise-dark);}
+  .nav-toggle{display:none; background:none; border:none; padding:8px;}
+  .nav-toggle svg{display:block;}
+
+  @media (max-width:800px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:flex-start;
+      background:var(--glacier); padding:20px 32px 28px;
+      border-bottom:1px solid rgba(22,35,43,0.1);
+      display:none;
+      gap:18px;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:96px 0 72px;
+    background:var(--ink);
+    color:var(--glacier);
+  }
+  .hero-topo{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0.35;
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .hero-tag{
+    font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.16em;
+    font-size:0.75rem; color:var(--amber); font-weight:600;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+    opacity:0; animation:riseIn 0.7s ease forwards; animation-delay:0.05s;
+  }
+  .hero-tag::before{content:''; width:28px; height:1px; background:var(--amber);}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.02;
+    max-width:820px;
+    color:var(--white);
+    opacity:0; animation:riseIn 0.8s ease forwards; animation-delay:0.15s;
+  }
+  .hero h1 em{font-style:italic; color:var(--turquoise);}
+  .hero-sub{
+    max-width:560px; margin-top:22px; font-size:1.08rem; color:rgba(238,244,243,0.78);
+    opacity:0; animation:riseIn 0.8s ease forwards; animation-delay:0.28s;
+  }
+  .hero-actions{
+    display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;
+    opacity:0; animation:riseIn 0.8s ease forwards; animation-delay:0.4s;
+  }
+  .btn-primary{
+    background:var(--turquoise); color:var(--white); border:none;
+    padding:14px 26px; border-radius:3px; font-weight:600; font-size:0.95rem;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover{background:var(--turquoise-dark); transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent; color:var(--glacier); border:1px solid rgba(238,244,243,0.35);
+    padding:14px 26px; border-radius:3px; font-weight:600; font-size:0.95rem;
+    text-decoration:none; transition:border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover{border-color:var(--amber); background:rgba(227,162,51,0.08);}
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background:var(--pine); color:var(--glacier);
+    padding:26px 0;
+  }
+  .stats-inner{
+    display:flex; flex-wrap:wrap; gap:36px; justify-content:space-between;
+  }
+  .stat{flex:1; min-width:150px;}
+  .stat-num{font-family:var(--font-mono); font-size:1.7rem; font-weight:600; color:var(--amber);}
+  .stat-label{font-size:0.8rem; color:rgba(238,244,243,0.7); margin-top:4px;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.6rem); margin-top:14px;}
+  .section-head p{margin-top:14px; color:var(--stone); font-size:1.02rem;}
+
+  /* ---------- TOUR CARDS ---------- */
+  .tours-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+  }
+  @media (max-width:960px){ .tours-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .tours-grid{grid-template-columns:1fr;} }
+
+  .tour-card{
+    background:var(--paper);
+    border-radius:6px;
+    position:relative;
+    display:flex; flex-direction:column;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    border:1px solid var(--paper-dark);
+  }
+  .tour-card:hover{transform:translateY(-5px); box-shadow:0 18px 34px rgba(22,35,43,0.16);}
+  .tour-card.selected{outline:2px solid var(--turquoise); outline-offset:-2px;}
+
+  .tour-head{
+    padding:22px 22px 16px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .tour-region{
+    font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--stone);
+  }
+  .tour-card h3{font-size:1.32rem; line-height:1.15;}
+  .tour-coords{font-family:var(--font-mono); font-size:0.72rem; color:var(--stone); margin-top:2px;}
+
+  .elev-wrap{padding:0 22px;}
+  .elev-svg{width:100%; height:56px; display:block;}
+  .elev-label{
+    display:flex; justify-content:space-between; font-family:var(--font-mono);
+    font-size:0.68rem; color:var(--stone); margin-top:2px;
+  }
+
+  .perf{
+    position:relative;
+    margin:18px 0 0;
+    border-top:2px dashed var(--paper-dark);
+  }
+  .perf::before,.perf::after{
+    content:''; position:absolute; top:-9px; width:18px; height:18px;
+    background:var(--glacier); border-radius:50%;
+  }
+  .perf::before{left:-9px;}
+  .perf::after{right:-9px;}
+
+  .tour-body{padding:18px 22px 22px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .tour-tagline{color:var(--ink-soft); font-size:0.92rem;}
+  .tour-meta{display:flex; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em;
+    padding:5px 10px; border-radius:20px; font-weight:600;
+  }
+  .tag.duration{background:rgba(22,35,43,0.08); color:var(--ink-soft);}
+  .tag.diff-1{background:rgba(27,147,160,0.14); color:var(--turquoise-dark);}
+  .tag.diff-2{background:rgba(227,162,51,0.18); color:var(--amber-dark);}
+  .tag.diff-3, .tag.diff-4{background:rgba(166,71,44,0.15); color:var(--rust-dark);}
+
+  .tour-highlights{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+  .tour-highlights li{
+    font-size:0.86rem; color:var(--ink-soft); padding-left:16px; position:relative;
+  }
+  .tour-highlights li::before{
+    content:''; position:absolute; left:0; top:7px; width:6px; height:6px;
+    background:var(--turquoise); border-radius:50%;
+  }
+
+  .tour-foot{
+    margin-top:auto; padding-top:14px; border-top:1px solid var(--paper-dark);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .tour-price{font-family:var(--font-mono); font-size:1.1rem; font-weight:600; color:var(--ink);}
+  .tour-price span{display:block; font-size:0.68rem; color:var(--stone); font-weight:400; font-family:var(--font-body);}
+  .select-btn{
+    background:var(--ink); color:var(--glacier); border:none; padding:10px 16px;
+    border-radius:3px; font-size:0.82rem; font-weight:600; transition:background 0.2s;
+  }
+  .select-btn:hover{background:var(--turquoise-dark);}
+  .select-btn.is-selected{background:var(--turquoise);}
+
+  .itin-toggle{
+    background:none; border:none; padding:0; text-align:left; font-size:0.82rem;
+    color:var(--turquoise-dark); font-weight:600; display:flex; align-items:center; gap:6px;
+  }
+  .itin-toggle svg{transition:transform 0.2s;}
+  .itin-toggle.open svg{transform:rotate(90deg);}
+  .itin-panel{
+    display:none; flex-direction:column; gap:10px; padding-top:6px;
+  }
+  .itin-panel.open{display:flex;}
+  .itin-day{display:flex; gap:12px; font-size:0.85rem;}
+  .itin-day-num{
+    font-family:var(--font-mono); color:var(--stone); flex-shrink:0; width:44px;
+  }
+  .itin-day-title{font-weight:600; color:var(--ink);}
+  .itin-day-desc{color:var(--stone); margin-top:2px;}
+
+  /* ---------- BOOKING DOSSIER ---------- */
+  .booking-section{
+    background:var(--ink); color:var(--glacier); padding:88px 0;
+  }
+  .booking-section .section-head p{color:rgba(238,244,243,0.68);}
+  .booking-section .section-head h2{color:var(--white);}
+
+  .dossier{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:0;
+    background:var(--paper); color:var(--ink); border-radius:8px; overflow:hidden;
+    border:1px solid var(--paper-dark);
+  }
+  @media (max-width:860px){ .dossier{grid-template-columns:1fr;} }
+
+  .dossier-form{padding:40px; display:flex; flex-direction:column; gap:20px;}
+  .dossier-summary{
+    background:var(--pine); color:var(--glacier); padding:40px;
+    display:flex; flex-direction:column; gap:18px;
+    border-left:2px dashed var(--paper-dark);
+  }
+  @media (max-width:860px){ .dossier-summary{border-left:none; border-top:2px dashed var(--paper-dark);} }
+
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:520px){ .field-row{grid-template-columns:1fr;} }
+  label{font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--stone);}
+  input, select, textarea{
+    font-family:var(--font-body); font-size:0.95rem; padding:11px 13px;
+    border:1px solid var(--paper-dark); border-radius:3px; background:var(--white); color:var(--ink);
+  }
+  textarea{resize:vertical; min-height:70px;}
+  .permit-btn{
+    background:var(--turquoise); color:var(--white); border:none; padding:14px 22px;
+    border-radius:3px; font-weight:600; font-size:0.98rem; margin-top:6px;
+    transition:background 0.2s;
+  }
+  .permit-btn:hover{background:var(--turquoise-dark);}
+
+  .summary-label{font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--amber);}
+  .summary-tour{font-family:var(--font-display); font-size:1.5rem; font-weight:600;}
+  .summary-line{display:flex; justify-content:space-between; font-size:0.9rem; padding:8px 0; border-bottom:1px solid rgba(238,244,243,0.15);}
+  .summary-line span:first-child{color:rgba(238,244,243,0.65);}
+  .summary-total{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:1.2rem; font-weight:600; padding-top:6px; color:var(--amber);}
+  .summary-coords{font-family:var(--font-mono); font-size:0.75rem; color:rgba(238,244,243,0.55);}
+
+  .confirm{display:none; padding:48px 40px; text-align:left;}
+  .confirm.open{display:block;}
+  .stamp{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:100px; height:100px; border:3px solid var(--turquoise); border-radius:50%;
+    transform:rotate(-8deg); color:var(--turquoise); font-family:var(--font-mono);
+    font-weight:700; font-size:0.85rem; text-align:center; text-transform:uppercase;
+    letter-spacing:0.04em; margin-bottom:20px;
+  }
+  .confirm h3{font-size:1.6rem; margin-bottom:10px;}
+  .confirm-code{font-family:var(--font-mono); font-size:1.1rem; color:var(--turquoise-dark); font-weight:600; margin-bottom:18px;}
+  .confirm-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px;}
+  .confirm-item{background:var(--white); border:1px solid var(--paper-dark); border-radius:4px; padding:14px;}
+  .confirm-item .k{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--stone); font-weight:600;}
+  .confirm-item .v{font-family:var(--font-mono); font-size:0.98rem; margin-top:4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(238,244,243,0.6); padding:48px 0 32px; border-top:1px solid rgba(238,244,243,0.08);}
+  .footer-inner{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; align-items:center;}
+  .footer-inner .logo{color:var(--glacier);}
+  .footer-note{font-family:var(--font-mono); font-size:0.76rem;}
+
+  .error-msg{color:var(--rust); font-size:0.82rem; display:none;}
+  .error-msg.show{display:block;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <svg class="logo-mark" width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="12" stroke="#1B93A0" stroke-width="1.5"/>
+        <path d="M13 3L15 11L23 13L15 15L13 23L11 15L3 13L11 11L13 3Z" fill="#E3A233"/>
+      </svg>
+      Northline
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6H19M3 11H19M3 16H19" stroke="#16232B" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tours">Tours</a></li>
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#booking" class="nav-cta">Plan a Trip</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-topo" viewBox="0 0 1200 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-50 420 Q150 350 300 400 T650 380 T1000 420 T1250 380" stroke="#1B93A0" stroke-width="1.2" fill="none" opacity="0.5"/>
+    <path d="M-50 370 Q150 280 300 340 T650 300 T1000 360 T1250 300" stroke="#E3A233" stroke-width="1" fill="none" opacity="0.4"/>
+    <path d="M-50 320 Q150 210 300 280 T650 220 T1000 300 T1250 220" stroke="#E7E1CE" stroke-width="1" fill="none" opacity="0.25"/>
+    <path d="M-50 260 Q150 130 300 210 T650 140 T1000 240 T1250 140" stroke="#1B93A0" stroke-width="1" fill="none" opacity="0.3"/>
+    <path d="M-50 200 Q150 60 300 140 T650 60 T1000 170 T1250 60" stroke="#E7E1CE" stroke-width="0.8" fill="none" opacity="0.18"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="hero-tag">Permit Office · Gilgit-Baltistan &amp; KPK</div>
+    <h1>Six routes into the <em>Karakoram</em>, Hindu Kush &amp; western Himalaya.</h1>
+    <p class="hero-sub">We run small, fixed-departure trips to Hunza, Skardu, Fairy Meadows, Naran, Swat and the Baltoro — planned by guides who grew up on these roads.</p>
+    <div class="hero-actions">
+      <a href="#tours" class="btn-primary">Browse the routes →</a>
+      <a href="#booking" class="btn-ghost">Start a booking</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-inner">
+    <div class="stat"><div class="stat-num">06</div><div class="stat-label">Signature routes, Easy to Expert</div></div>
+    <div class="stat"><div class="stat-num">5,150 m</div><div class="stat-label">Highest camp we run — Concordia</div></div>
+    <div class="stat"><div class="stat-num">4–6</div><div class="stat-label">Travelers per fixed departure</div></div>
+    <div class="stat"><div class="stat-num">Est. 2016</div><div class="stat-label">Local guides, based in Gilgit</div></div>
+  </div>
+</div>
+
+<section class="section" id="tours">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Route Catalogue</div>
+      <h2>Pick a route, then read the day-by-day.</h2>
+      <p>Every card carries a rough elevation line and GPS anchor for the region. Select a tour to carry it straight into the booking form below.</p>
+    </div>
+    <div class="tours-grid" id="toursGrid"></div>
+  </div>
+</section>
+
+<section class="booking-section" id="booking">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#E3A233">Booking Dossier</div>
+      <h2>Reserve your departure.</h2>
+      <p>Fill in your details — the summary panel updates as you go. This is a request for a fixed departure, not an instant charge; we confirm seats within 24 hours.</p>
+    </div>
+
+    <div class="dossier" id="dossier">
+      <form class="dossier-form" id="bookingForm" novalidate>
+        <div class="field">
+          <label for="tourSelect">Route</label>
+          <select id="tourSelect" required></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" placeholder="e.g. Ayesha Raza" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="03xx-xxxxxxx" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="startDate">Preferred start date</label>
+            <input type="date" id="startDate" required>
+          </div>
+          <div class="field">
+            <label for="pickup">Pickup city</label>
+            <select id="pickup">
+              <option>Islamabad</option>
+              <option>Gilgit</option>
+              <option>Skardu</option>
+              <option>Peshawar</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" placeholder="Dietary needs, altitude concerns, room preferences..."></textarea>
+        </div>
+        <p class="error-msg" id="formError">Please fill in your name, email, phone, traveler count and start date.</p>
+        <button type="submit" class="permit-btn">Issue booking request →</button>
+      </form>
+
+      <aside class="dossier-summary" id="summaryPanel">
+        <div>
+          <div class="summary-label">Selected route</div>
+          <div class="summary-tour" id="sumName">—</div>
+          <div class="summary-coords" id="sumCoords">—</div>
+        </div>
+        <div>
+          <div class="summary-line"><span>Duration</span><span id="sumDuration">—</span></div>
+          <div class="summary-line"><span>Difficulty</span><span id="sumDifficulty">—</span></div>
+          <div class="summary-line"><span>Max altitude</span><span id="sumAltitude">—</span></div>
+          <div class="summary-line"><span>Price per person</span><span id="sumPrice">—</span></div>
+          <div class="summary-line"><span>Travelers</span><span id="sumTravelers">—</span></div>
+        </div>
+        <div class="summary-total"><span>Estimated total</span><span id="sumTotal">—</span></div>
+      </aside>
+
+      <div class="confirm" id="confirmPanel">
+        <div class="stamp">Confirmed</div>
+        <h3 id="confirmHeadline">Request received.</h3>
+        <p class="confirm-code" id="confirmCode">NP-000-0000</p>
+        <p style="color:var(--stone); font-size:0.92rem;">We'll email your itinerary and payment instructions within 24 hours. Keep this reference for your records.</p>
+        <div class="confirm-grid">
+          <div class="confirm-item"><div class="k">Route</div><div class="v" id="cRoute">—</div></div>
+          <div class="confirm-item"><div class="k">Start date</div><div class="v" id="cDate">—</div></div>
+          <div class="confirm-item"><div class="k">Travelers</div><div class="v" id="cTravelers">—</div></div>
+          <div class="confirm-item"><div class="k">Total (est.)</div><div class="v" id="cTotal">—</div></div>
+        </div>
+        <button class="permit-btn" style="margin-top:24px; background:var(--pine);" id="newBookingBtn">Start another booking</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="wrap footer-inner">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="12" stroke="#1B93A0" stroke-width="1.5"/>
+        <path d="M13 3L15 11L23 13L15 15L13 23L11 15L3 13L11 11L13 3Z" fill="#E3A233"/>
+      </svg>
+      Northline Expeditions
+    </div>
+    <div class="footer-note">BASE OFFICE · GILGIT, GB · 35.9208° N, 74.3144° E</div>
+  </div>
+</footer>
+
+<script>
+const TOURS = [
+  {
+    id:'hunza', code:'HZ',
+    name:'Hunza Valley Explorer',
+    region:'Gilgit-Baltistan · Hunza',
+    coords:'36.3167° N, 74.6500° E',
+    duration:'5 Days / 4 Nights',
+    difficulty:'Easy', diffLevel:1,
+    price:45000, maxAltitude:'3,200 m',
+    tagline:'Terraced orchards below Karimabad, the turquoise hush of Attabad Lake, and the road toward China.',
+    highlights:['Karimabad & Baltit Fort','Attabad Lake crossing by boat','Passu Cones viewpoint','Khunjerab Pass, weather permitting'],
+    elev:'0,48 20,44 40,26 60,34 80,10 100,30 120,14',
+    itinerary:[
+      {t:'Islamabad to Karimabad', d:'Drive the Karakoram Highway along the Indus and Hunza rivers, arriving by evening.'},
+      {t:'Baltit Fort & old town', d:'Walk the stone lanes below Baltit Fort, then watch sunset light Rakaposhi.'},
+      {t:'Attabad Lake & Passu', d:'Cross the glacial lake by boat, then walk out to the Passu Cones and glacier.'},
+      {t:'Khunjerab Pass', d:'Drive up to the Pakistan–China border, among the highest paved crossings anywhere.'},
+      {t:'Return to Islamabad', d:'Free morning in Karimabad bazaar, then transfer back down the KKH.'}
+    ]
+  },
+  {
+    id:'skardu', code:'SK',
+    name:'Skardu & Deosai Expedition',
+    region:'Gilgit-Baltistan · Skardu',
+    coords:'35.2971° N, 75.6333° E',
+    duration:'6 Days / 5 Nights',
+    difficulty:'Moderate', diffLevel:2,
+    price:65000, maxAltitude:'4,114 m',
+    tagline:'Cold desert plains, glacier-fed lakes, and the wide-open Deosai plateau.',
+    highlights:['Shangrila & Lower Kachura Lake','Satpara Lake','Deosai National Park plains','Sheosar Lake'],
+    elev:'0,52 20,40 40,42 60,20 80,26 100,8 120,22',
+    itinerary:[
+      {t:'Arrival in Skardu', d:'Fly in from Islamabad, settle in, and walk the old bazaar and Skardu Fort ridge.'},
+      {t:'Shangrila & Kachura', d:'Visit Lower Kachura Lake and the Shangrila resort grounds.'},
+      {t:'Satpara Lake', d:'Boat ride on Satpara, framed by the Deosai foothills.'},
+      {t:'Into Deosai', d:'Drive up onto the Deosai plains, camping near Sheosar Lake.'},
+      {t:'Deosai wildlife drive', d:'Slow drive across the plateau, watching for marmots and, rarely, brown bear.'},
+      {t:'Return to Skardu', d:'Descend back to Skardu for the flight home.'}
+    ]
+  },
+  {
+    id:'fairy', code:'FM',
+    name:'Fairy Meadows & Nanga Parbat Base Camp',
+    region:'Gilgit-Baltistan · Diamer',
+    coords:'35.3833° N, 74.5833° E',
+    duration:'4 Days / 3 Nights',
+    difficulty:'Moderate–Hard', diffLevel:3,
+    price:38000, maxAltitude:'3,967 m',
+    tagline:'A jeep track, a pine forest trek, and a sunrise face-to-face with Nanga Parbat.',
+    highlights:['Raikot Bridge jeep track','Fairy Meadows base camp','Trek to Nanga Parbat Base Camp','Sunrise over the Killer Mountain'],
+    elev:'0,50 20,46 40,30 60,24 80,12 100,6 120,4',
+    itinerary:[
+      {t:'Raikot Bridge to Fairy Meadows', d:'Jeep up a narrow cliff track, then a short walk into the meadow camp.'},
+      {t:'Acclimatize & explore', d:'Short walks around Fairy Meadows, views of Nanga Parbat\'s Rupal side.'},
+      {t:'Trek to Base Camp', d:'Full day trek to Nanga Parbat Base Camp and back, gaining real altitude.'},
+      {t:'Descend & return', d:'Walk down to Raikot Bridge and drive back to the Karakoram Highway.'}
+    ]
+  },
+  {
+    id:'naran', code:'NK',
+    name:'Naran Kaghan Valley Tour',
+    region:'Khyber Pakhtunkhwa · Mansehra',
+    coords:'34.9036° N, 73.6486° E',
+    duration:'3 Days / 2 Nights',
+    difficulty:'Easy', diffLevel:1,
+    price:25000, maxAltitude:'4,173 m',
+    tagline:"The valley's classic loop — an alpine lake, a high pass, and pine-forest road.",
+    highlights:['Saif-ul-Malook Lake','Babusar Top','Lulusar Lake','Kaghan bazaar'],
+    elev:'0,44 20,38 40,32 60,36 80,14 100,26 120,20',
+    itinerary:[
+      {t:'Islamabad to Naran', d:'Drive up through Balakot and Kaghan, following the river most of the way.'},
+      {t:'Saif-ul-Malook & Babusar Top', d:'Jeep to Saif-ul-Malook at sunrise, then continue over Babusar Top.'},
+      {t:'Return to Islamabad', d:'Stop at Lulusar Lake on the way down before the drive back.'}
+    ]
+  },
+  {
+    id:'swat', code:'SW',
+    name:'Swat Valley Getaway',
+    region:'Khyber Pakhtunkhwa · Swat',
+    coords:'34.7717° N, 72.3604° E',
+    duration:'3 Days / 2 Nights',
+    difficulty:'Easy', diffLevel:1,
+    price:22000, maxAltitude:'2,700 m',
+    tagline:'The "Switzerland of Pakistan" — green valleys, a ski slope, and a quiet royal palace.',
+    highlights:['Mingora & Swat Museum','Kalam Valley','Malam Jabba','Marghazar White Palace'],
+    elev:'0,40 20,36 40,28 60,32 80,18 100,24 120,16',
+    itinerary:[
+      {t:'Islamabad to Mingora', d:'Drive up through Malakand Pass, visiting the Swat Museum on arrival.'},
+      {t:'Kalam & Malam Jabba', d:'Full day loop through Kalam\'s pine forests and the Malam Jabba slopes.'},
+      {t:'White Palace & return', d:'Morning at Marghazar\'s White Palace before the drive back to Islamabad.'}
+    ]
+  },
+  {
+    id:'k2', code:'K2',
+    name:'Concordia & K2 Base Camp Trek',
+    region:'Gilgit-Baltistan · Baltoro',
+    coords:'35.8825° N, 76.5133° E',
+    duration:'14 Days / 13 Nights',
+    difficulty:'Expert', diffLevel:4,
+    price:220000, maxAltitude:'5,150 m',
+    tagline:'The classic Baltoro trek, ending at Concordia beneath K2, Broad Peak and the Gasherbrums.',
+    highlights:['Askole to Baltoro Glacier','Urdukas camp','Concordia — four 8,000m peaks in view','Optional Gondogoro La exit'],
+    elev:'0,54 20,44 40,46 60,26 80,30 100,10 120,2',
+    itinerary:[
+      {t:'Islamabad to Skardu', d:'Fly to Skardu, gear check, and drive to the roadhead at Askole.'},
+      {t:'Askole to Jhola', d:'First trekking day along the Braldu river.'},
+      {t:'Jhola to Paiju', d:'Last real vegetation before the Baltoro Glacier.'},
+      {t:'Paiju to Khoburtse', d:'Onto the glacier proper, with early views of Trango Towers.'},
+      {t:'Khoburtse to Urdukas', d:'A rocky, spectacular camp with the first close mountain walls.'},
+      {t:'Urdukas to Goro II', d:'Long glacier walk beneath Gasherbrum IV.'},
+      {t:'Goro II to Concordia', d:'Arrival at Concordia — K2, Broad Peak, Gasherbrums all in one frame.'},
+      {t:'Concordia to K2 Base Camp', d:'Day trip to K2 Base Camp and back to Concordia.'},
+      {t:'Rest day at Concordia', d:'Buffer day for weather or altitude.'},
+      {t:'Return toward Goro II', d:'Begin the descent along the same glacier route.'},
+      {t:'Goro II to Urdukas', d:'Retrace the glacier, faster now with altitude behind you.'},
+      {t:'Urdukas to Paiju', d:'Back onto solid ground and green again.'},
+      {t:'Paiju to Askole', d:'Final trekking day, closing the loop.'},
+      {t:'Askole to Skardu', d:'Drive back and fly to Islamabad.'}
+    ]
+  }
+];
+
+const diffTagClass = lvl => 'tag diff-' + lvl;
+const fmtPKR = n => 'PKR ' + n.toLocaleString('en-PK');
+
+function elevSvg(points){
+  return `<svg class="elev-svg" viewBox="0 0 120 60" preserveAspectRatio="none">
+    <polyline points="${points}" fill="none" stroke="#1B93A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function renderTours(){
+  const grid = document.getElementById('toursGrid');
+  grid.innerHTML = TOURS.map(t => `
+    <div class="tour-card" data-id="${t.id}">
+      <div class="tour-head">
+        <div class="tour-region">${t.region}</div>
+        <h3>${t.name}</h3>
+        <div class="tour-coords mono">${t.coords}</div>
+      </div>
+      <div class="elev-wrap">
+        ${elevSvg(t.elev)}
+        <div class="elev-label"><span>Trailhead</span><span>Peak ${t.maxAltitude}</span></div>
+      </div>
+      <div class="perf"></div>
+      <div class="tour-body">
+        <p class="tour-tagline">${t.tagline}</p>
+        <div class="tour-meta">
+          <span class="tag duration">${t.duration}</span>
+          <span class="${diffTagClass(t.diffLevel)}">${t.difficulty}</span>
+        </div>
+        <ul class="tour-highlights">
+          ${t.highlights.map(h => `<li>${h}</li>`).join('')}
+        </ul>
+        <button class="itin-toggle" data-id="${t.id}" aria-expanded="false">
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1L8 5L2 9" stroke="#136B75" stroke-width="1.6" fill="none"/></svg>
+          View day-by-day itinerary
+        </button>
+        <div class="itin-panel" id="itin-${t.id}">
+          ${t.itinerary.map(day => `
+            <div class="itin-day">
+              <div class="itin-day-num mono">Day ${t.itinerary.indexOf(day)+1}</div>
+              <div>
+                <div class="itin-day-title">${day.t}</div>
+                <div class="itin-day-desc">${day.d}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">${fmtPKR(t.price)}<span>per person</span></div>
+          <button class="select-btn" data-id="${t.id}">Select route</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.itin-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById('itin-' + btn.dataset.id);
+      const isOpen = panel.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen);
+      btn.lastChild.textContent = isOpen ? ' Hide itinerary' : ' View day-by-day itinerary';
+    });
+  });
+
+  grid.querySelectorAll('.select-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectTour(btn.dataset.id, true));
+  });
+}
+
+function populateSelect(){
+  const sel = document.getElementById('tourSelect');
+  sel.innerHTML = TOURS.map(t => `<option value="${t.id}">${t.name} — ${fmtPKR(t.price)}/person</option>`).join('');
+}
+
+let currentTourId = TOURS[0].id;
+
+function selectTour(id, scrollTo){
+  currentTourId = id;
+  document.getElementById('tourSelect').value = id;
+
+  document.querySelectorAll('.tour-card').forEach(c => c.classList.toggle('selected', c.dataset.id === id));
+  document.querySelectorAll('.select-btn').forEach(b => {
+    b.classList.toggle('is-selected', b.dataset.id === id);
+    b.textContent = b.dataset.id === id ? 'Selected ✓' : 'Select route';
+  });
+
+  updateSummary();
+  if(scrollTo && typeof document.getElementById('booking').scrollIntoView === 'function'){
+    document.getElementById('booking').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+function updateSummary(){
+  const t = TOURS.find(x => x.id === currentTourId);
+  const travelers = Math.max(1, parseInt(document.getElementById('travelers').value || '1', 10));
+  document.getElementById('sumName').textContent = t.name;
+  document.getElementById('sumCoords').textContent = t.coords;
+  document.getElementById('sumDuration').textContent = t.duration;
+  document.getElementById('sumDifficulty').textContent = t.difficulty;
+  document.getElementById('sumAltitude').textContent = t.maxAltitude;
+  document.getElementById('sumPrice').textContent = fmtPKR(t.price);
+  document.getElementById('sumTravelers').textContent = travelers;
+  document.getElementById('sumTotal').textContent = fmtPKR(t.price * travelers);
+}
+
+document.getElementById('tourSelect').addEventListener('change', e => selectTour(e.target.value, false));
+document.getElementById('travelers').addEventListener('input', updateSummary);
+
+document.getElementById('bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const travelers = document.getElementById('travelers').value;
+  const startDate = document.getElementById('startDate').value;
+  const errorMsg = document.getElementById('formError');
+
+  if(!name || !email || !phone || !travelers || !startDate){
+    errorMsg.classList.add('show');
+    return;
+  }
+  errorMsg.classList.remove('show');
+
+  const t = TOURS.find(x => x.id === currentTourId);
+  const travelersNum = Math.max(1, parseInt(travelers, 10));
+  const total = t.price * travelersNum;
+  const code = 'NP-' + t.code + '-' + Math.floor(1000 + Math.random()*9000);
+
+  document.getElementById('confirmCode').textContent = code;
+  document.getElementById('confirmHeadline').textContent = 'Request received, ' + name.split(' ')[0] + '.';
+  document.getElementById('cRoute').textContent = t.name;
+  document.getElementById('cDate').textContent = new Date(startDate + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+  document.getElementById('cTravelers').textContent = travelersNum;
+  document.getElementById('cTotal').textContent = fmtPKR(total);
+
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('summaryPanel').style.display = 'none';
+  document.getElementById('confirmPanel').classList.add('open');
+});
+
+document.getElementById('newBookingBtn').addEventListener('click', () => {
+  document.getElementById('bookingForm').reset();
+  document.getElementById('bookingForm').style.display = 'flex';
+  document.getElementById('summaryPanel').style.display = 'flex';
+  document.getElementById('confirmPanel').classList.remove('open');
+  selectTour(currentTourId, false);
+});
+
+document.getElementById('navToggle').addEventListener('click', () => {
+  const links = document.getElementById('navLinks');
+  const open = links.classList.toggle('open');
+  document.getElementById('navToggle').setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+renderTours();
+populateSelect();
+selectTour(TOURS[0].id, false);
+</script>
+</body>
+</html>
